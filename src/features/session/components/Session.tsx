@@ -138,7 +138,7 @@ export default function Session({
         >
 
             {/* Settings panel */}
-            <ContainerOverlay show={canEdit && showSettings} >
+            <ContainerOverlay show={showSettings} >
                 <SessionSettings
                     session={session}
                     onSessionChange={onSessionChange}
@@ -167,8 +167,8 @@ export default function Session({
                     onSessionChange={onSessionChange}
                 />}
 
-                icon={canEdit ? <SettingsIcon /> : undefined}
-                onIconClick={canEdit ? () => setShowSettings(true) : undefined}
+                icon={<SettingsIcon />}
+                onIconClick={() => setShowSettings(true)}
             />
 
 
