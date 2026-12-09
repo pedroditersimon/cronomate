@@ -13,6 +13,8 @@ import Tooltip from "src/shared/components/Tooltip";
 interface Props {
     id?: string;
     rows: SessionTableModalRow[];
+    groupActivities?: boolean;
+    setGroupActivities: (value: boolean) => void;
     disableCopyBtn: boolean;
     handleCopyTable: () => void;
     activeColumnIds: string[];
@@ -39,6 +41,7 @@ interface Props {
 export default function SessionTableModalPresenter({
     id = "session-table-modal",
     rows,
+    groupActivities, setGroupActivities,
     disableCopyBtn, handleCopyTable,
     activeColumnIds, setActiveColumnIds,
     elapsedTimeUnit, setElapsedTimeUnit,
@@ -239,6 +242,14 @@ export default function SessionTableModalPresenter({
 
             {/* bottom */}
             <div className="flex min-w-0 flex-wrap items-center gap-3">
+                {groupActivities !== undefined &&
+                    <Checkbox
+                        value={groupActivities}
+                        onChange={setGroupActivities}
+                    >
+                        Agrupar
+                    </Checkbox>
+                }
 
                 {hasUntrackedActivity &&
                     <Checkbox

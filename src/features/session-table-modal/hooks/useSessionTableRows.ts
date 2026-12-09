@@ -9,7 +9,7 @@ import timeTrackService from "src/features/time-track/services/timeTrackService"
 import { TimeUnit } from "src/shared/types/TimeUnit";
 import { toDate } from "src/shared/utils/TimeUtils";
 
-interface Props {
+export interface SessionTableRowsProps {
     session: Session;
     elapsedTimeUnit: TimeUnit;
     includeUnrecordedActivity: boolean;
@@ -18,17 +18,16 @@ interface Props {
     splitDaily: boolean;
 }
 
-export function useSessionTableRows({
+export function getSessionTableRows({
     session,
     elapsedTimeUnit,
     includeUnrecordedActivity,
     untrackedActivity,
     includePausesActivity,
     splitDaily,
-}: Props): SessionTableModalRow[] {
+}: SessionTableRowsProps): SessionTableModalRow[] {
     const hasUntrackedActivity = untrackedActivity.tracks.length > 0;
 
-    return useMemo(() => {
         // row is -> | date | title | description | time |
 
         let _session = includeUnrecordedActivity && hasUntrackedActivity
@@ -75,5 +74,17 @@ export function useSessionTableRows({
             return [row];
         });
 
-    }, [includePausesActivity, includeUnrecordedActivity, hasUntrackedActivity, session, untrackedActivity, elapsedTimeUnit, splitDaily]);
+}
+
+export function useSessionTableRows({
+    session, elapsedTimeUnit, includeUnrecordedActivity,
+    untrackedActivity, includePausesActivity, splitDaily
+}: SessionTableRowsProps): SessionTableModalRow[] {
+    return useMemo(() => getSessionTableRows({
+        session, elapsedTimeUnit, includeUnrecordedActivity,
+        untrackedActivity, includePausesActivity, splitDaily
+    }), [
+        session, elapsedTimeUnit, includeUnrecordedActivity,
+        untrackedActivity, includePausesActivity, splitDaily
+    ]);
 }
