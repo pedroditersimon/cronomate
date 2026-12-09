@@ -10,6 +10,9 @@ import DateRangePicker from 'src/shared/components/interactable/DateRangePicker'
 import { DateTime } from 'luxon';
 import Dropdown from 'src/shared/components/interactable/Dropdown';
 import { SortBy, SortByLabels } from 'src/features/sessions-history/types/SortBy';
+import Button from 'src/shared/components/interactable/Button';
+import { showModal } from 'src/shared/components/Modal';
+import SessionTableModal from 'src/features/session-table-modal/components/SessionTableModal';
 
 interface Props {
     sessions: Session[];
@@ -65,12 +68,20 @@ export function SessionsHistoryPlinth({ sessions, onSessionSelected }: Props) {
                     value={range}
                     onChange={setRange}
                 />
+                <div className="flex flex-wrap items-center justify-end gap-2">
                 <Dropdown
                     value={sortBy}
                     options={Object.values(SortBy)}
                     labels={SortByLabels}
                     onOption={opt => setSortBy(opt as SortBy)}
                 />
+                <Button
+                    onClick={() => showModal("history-table-modal")}
+                    disabled={sessionsInRange.length === 0}
+                >
+                    Generar tabla
+                </Button>
+                </div>
             </div>
 
             <SessionsHistory
@@ -78,6 +89,7 @@ export function SessionsHistoryPlinth({ sessions, onSessionSelected }: Props) {
                 onSessionSelected={onSessionSelected}
                 sortBy={sortBy}
             />
+            <SessionTableModal id="history-table-modal" sessions={sessionsInRange} />
         </Container>
     );
 };
